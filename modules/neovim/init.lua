@@ -16,6 +16,7 @@ vim.pack.add({
 	"https://github.com/ravitemer/mcphub.nvim",
 	"https://github.com/olimorris/codecompanion.nvim",
 	"https://codeberg.org/andyg/leap.nvim",
+	"https://github.com/nickjvandyke/opencode.nvim",
 })
 
 local plugin = {
@@ -30,8 +31,9 @@ local plugin = {
 	surround = require("nvim-surround"),
 	toggleterm = require("toggleterm"),
 	toggletermterminal = require("toggleterm.terminal"),
-	codecompanion = require("codecompanion"),
-	mcphub = require("mcphub"),
+	opencode = require("opencode"),
+	-- codecompanion = require("codecompanion"),
+	-- mcphub = require("mcphub"),
 }
 
 vim.o.relativenumber = true
@@ -44,6 +46,7 @@ vim.o.clipboard = "unnamedplus"
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+--[[
 plugin.mcphub.setup()
 plugin.codecompanion.setup({
 	interactions = {
@@ -103,6 +106,7 @@ plugin.codecompanion.setup({
 		},
 	},
 })
+]]
 
 plugin.harpoon.setup()
 plugin.conform.setup()
@@ -222,6 +226,8 @@ local terminals = {
 	Terminal:new({ hidden = true }),
 }
 
+local opencode_terminal = Terminal:new({ hidden = true, cmd = "opencode", direction = "vertical" })
+
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
 		for _, term in ipairs(terminals) do
@@ -229,16 +235,35 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 				vim.fn.jobstop(term.job_id)
 			end
 		end
+
+		vim.fn.jobstop(opencode_terminal.job_id)
 	end,
 })
 
 local map = vim.keymap.set
+
+map({ "n", "x" }, "<C-a>a", function()
+	require("opencode").ask("@this: ")
+end, { desc = "Ask OpenCode…" })
+map({ "n", "x" }, "<C-a>s", function()
+	require("opencode").select()
+end, { desc = "Select OpenCode…" })
+map({ "n", "x" }, "<C-a>r", function()
+	return require("opencode").operator("@this")
+end, { desc = "Send range to OpenCode", expr = true })
+map({ "n" }, "<C-a>l", function()
+	return require("opencode").operator("@this") .. "_"
+end, { desc = "Send line to OpenCode", expr = true })
 
 for i, term in ipairs(terminals) do
 	map("n", "<leader>" .. i, function()
 		term:toggle()
 	end, { desc = "Toggle terminal " .. i })
 end
+map({ "n" }, "<leader>o", function()
+	opencode_terminal:toggle(50)
+end, { desc = "Open opencode terminal" })
+
 map("t", "<Esc><Esc>", [[<C-\><C-n>]], {})
 
 map("n", "s", "<Plug>(leap)")

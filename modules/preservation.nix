@@ -69,6 +69,7 @@
               ".config/kicad"
               ".config/FreeCAD"
               ".config/texstudio"
+              ".config/spotify"
               ".arduinoIDE"
               ".arduino15"
               "Documents"

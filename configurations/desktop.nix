@@ -7,7 +7,6 @@
   imports = [
     inputs.home-manager.flakeModules.home-manager
   ];
-
   flake.nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       self.nixosModules.boot
@@ -71,12 +70,15 @@
                 self.homeModules.telegram
                 self.homeModules.development
                 self.homeModules.kicad
+                self.homeModules.gimp
                 self.homeModules.freecad
                 self.homeModules.obsidian
+                self.homeModules.spotify
                 self.homeModules.qgroundcontrol
                 self.homeModules.ssh
                 self.homeModules.libreoffice
                 self.homeModules.texstudio
+                self.homeModules.opencode
                 self.homeModules.sops
                 self.homeModules.blender
                 {

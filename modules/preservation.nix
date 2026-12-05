@@ -72,6 +72,7 @@
               ".config/spotify"
               ".arduinoIDE"
               ".arduino15"
+              "go"
               "Documents"
               "Downloads"
               "Projects"

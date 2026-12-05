@@ -3,6 +3,8 @@
   flake.homeModules.opencode =
     { pkgs, ... }:
     {
-      home.packages = [ pkgs.opencode ];
+      home.packages = [
+        inputs.opencode.packages.x86_64-linux.default
+      ];
     };
 }

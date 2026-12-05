@@ -175,6 +175,7 @@ vim.lsp.enable({
 	"ts_ls",
 	"rust_analyzer",
 	"gopls",
+	"tailwindcss",
 })
 
 local capabilities = plugin.cmplsp.default_capabilities()
@@ -226,7 +227,7 @@ local terminals = {
 	Terminal:new({ hidden = true }),
 }
 
-local opencode_terminal = Terminal:new({ hidden = true, cmd = "opencode", direction = "vertical" })
+local opencode_terminal = Terminal:new({ hidden = true, cmd = "opencode2", direction = "vertical" })
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()

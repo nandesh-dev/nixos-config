@@ -476,6 +476,26 @@
         "type": "github"
       }
     },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794023677,
+        "narHash": "sha256-YXGLMDwRqjQZF3cXzypBCWPvqNsAlzGIaiDUOt1Nmjg=",
+        "owner": "noblepayne",
+        "repo": "opencode-flake",
+        "rev": "b312231a9a307f949044b9676baa7805d01048ed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noblepayne",
+        "repo": "opencode-flake",
+        "type": "github"
+      }
+    },
     "preservation": {
       "locked": {
         "lastModified": 1757436102,
@@ -520,6 +540,7 @@
         "niri": "niri",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
+        "opencode": "opencode",
         "preservation": "preservation",
         "probe-rs-rules": "probe-rs-rules",
         "sops-nix": "sops-nix",

@@ -42,6 +42,10 @@
     };
     probe-rs-rules.url = "github:jneem/probe-rs-rules";
     mcp-hub.url = "github:ravitemer/mcp-hub";
+    opencode = {
+      url = "github:noblepayne/opencode-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

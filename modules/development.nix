@@ -32,6 +32,7 @@
         typescript-language-server
         nodejs_26
         pnpm
+        tailwindcss-language-server
 
         stylelint
 

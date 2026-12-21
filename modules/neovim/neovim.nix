@@ -8,6 +8,7 @@
 
         extraPackages = with pkgs; [
           ripgrep
+          tree-sitter
         ];
 
         initLua = builtins.readFile ./init.lua;

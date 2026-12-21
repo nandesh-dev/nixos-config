@@ -17,6 +17,8 @@ vim.pack.add({
 	"https://github.com/olimorris/codecompanion.nvim",
 	"https://codeberg.org/andyg/leap.nvim",
 	"https://github.com/nickjvandyke/opencode.nvim",
+	"https://github.com/nvim-treesitter/nvim-treesitter",
+	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 })
 
 local plugin = {
@@ -32,6 +34,8 @@ local plugin = {
 	toggleterm = require("toggleterm"),
 	toggletermterminal = require("toggleterm.terminal"),
 	opencode = require("opencode"),
+	treesitter = require("nvim-treesitter"),
+	context = require("treesitter-context"),
 	-- codecompanion = require("codecompanion"),
 	-- mcphub = require("mcphub"),
 }
@@ -45,6 +49,8 @@ vim.o.clipboard = "unnamedplus"
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
+
+vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
 --[[
 plugin.mcphub.setup()
@@ -112,6 +118,8 @@ plugin.harpoon.setup()
 plugin.conform.setup()
 plugin.staycentered.setup()
 plugin.surround.setup()
+
+plugin.context.setup({ enable = true })
 
 plugin.oil.setup({
 	default_file_explorer = true,

@@ -4,6 +4,8 @@
     { pkgs, lib, ... }:
     {
       nix.settings = {
+        trusted-users = [ "nandesh" ];
+
         substituters = [
           "https://cache.nixos.org"
           "https://nix-community.cachix.org"

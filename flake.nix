@@ -17,7 +17,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     preservation.url = "github:nix-community/preservation";
     disko = {
@@ -41,7 +40,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     probe-rs-rules.url = "github:jneem/probe-rs-rules";
-    mcp-hub.url = "github:ravitemer/mcp-hub";
     opencode = {
       url = "github:noblepayne/opencode-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -49,13 +47,32 @@
   };
 
   outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
+    { nixpkgs, ... }@inputs:
+    let
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs host; };
+          modules = [
+            (inputs.import-tree ./core)
+            (inputs.import-tree ./host/${host})
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        desktop = mkHost "desktop";
+      };
 
-      imports = [
-        (inputs.import-tree ./configurations)
-        (inputs.import-tree ./modules)
-      ];
+      homeConfigurations.nvim = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+        };
+
+        modules = [
+          (inputs.import-tree ./core.home)
+          (inputs.import-tree ./host.home/nvim)
+        ];
+      };
     };
 }

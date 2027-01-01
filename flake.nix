@@ -65,6 +65,8 @@
       };
 
       homeConfigurations.nvim = inputs.home-manager.lib.homeManagerConfiguration {
+        specialArgs = { inherit inputs; };
+
         pkgs = import inputs.nixpkgs {
           system = "x86_64-linux";
         };

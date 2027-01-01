@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   home.username = "nvim";
   home.homeDirectory = "/tmp/nvim";

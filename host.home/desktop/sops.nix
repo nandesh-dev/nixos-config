@@ -6,7 +6,7 @@
 
   sops = {
     age.keyFile = "/var/lib/sops/keys.txt";
-    defaultSopsFile = ../../secrets.yaml;
+    defaultSopsFile = ../../secrets/desktop.yaml;
 
     secrets = {
       ssh = {

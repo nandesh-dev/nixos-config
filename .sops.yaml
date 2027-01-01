@@ -1,7 +1,12 @@
 keys:
-  - &primary age1tfrmmgl70trzln6xm2f5u0vn6jgkp7nnhexcrvpk0k2hang6ms2spaugqy
+  - &desktop age1tfrmmgl70trzln6xm2f5u0vn6jgkp7nnhexcrvpk0k2hang6ms2spaugqy
+  - &hy001 age14gr3utmmu2eaul2560wp8w8rfwf6stmz08qaqwqkpnaz6dwsd4ksc6q6qt
 creation_rules:
-  - path_regex: secrets.yaml$
+  - path_regex: secrets/desktop.yaml$
     key_groups:
       - age:
-          - *primary
+          - *desktop
+  - path_regex: secrets/hy001.yaml$
+    key_groups:
+      - age:
+          - *hy001

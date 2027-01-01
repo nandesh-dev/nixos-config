@@ -62,6 +62,7 @@
     {
       nixosConfigurations = {
         desktop = mkHost "desktop";
+        hy001 = mkHost "hy001";
       };
 
       homeConfigurations.nvim = inputs.home-manager.lib.homeManagerConfiguration {
